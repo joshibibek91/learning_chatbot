@@ -3,12 +3,6 @@
 # Chatbot Development
 # A persistent chatbot that tracks student learning goals.
 
-    
-    
-    
-
-
-
 import os
 import streamlit as st
 from langchain_google_genai import ChatGoogleGenerativeAI
@@ -43,7 +37,14 @@ if "learning_goals" not in st.session_state:
 
 # ── LLM + system prompt ───────────────────────────────────────
 os.environ["GOOGLE_API_KEY"] = api_key
-llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash-lite", temperature=0.7)
+
+try:
+    llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash-lite", temperature=0.7)
+    test = llm.invoke([HumanMessage(content="hi")])
+except Exception as e:
+    st.error("❌ Invalid API key or connection failed. Please check your key and try again.")
+    st.caption(f"Error detail: {e}")
+    st.stop()
 
 SYSTEM_PROMPT = (
     "You are a goal-oriented learning assistant. Help students define clear learning goals, "
